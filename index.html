@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>As Told</title>
+<meta name="description" content="Family stories, as told by the people you love. Voiceover memorials, sit-down interviews, mini documentaries and travel follow-alongs, filmed across the GTA and beyond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0d0e0c;
+    --ink: #161815;
+    --panel: #1b1d19;
+    --ivory: #ece5d8;
+    --mist: #a9a392;
+    --brass: #c4a46b;
+    --brass-dim: #8c7448;
+    --line: rgba(236,229,216,.12);
+    --serif: "Cormorant Garamond", "Times New Roman", serif;
+    --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--night); color:var(--ivory); font-family:var(--sans); font-weight:300; font-size:17px; line-height:1.7; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { width:min(1080px, 88vw); margin:0 auto; }
+  .label { font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--brass); font-weight:400; margin:0 0 22px; }
+  h1, h2, h3 { font-family:var(--serif); font-weight:300; line-height:1.08; margin:0; color:var(--ivory); }
+  h1 { font-size:clamp(46px, 7.5vw, 96px); letter-spacing:-.01em; }
+  h1 em, h2 em { color:var(--brass); font-style:italic; }
+  h2 { font-size:clamp(36px, 5vw, 60px); }
+  h3 { font-size:38px; }
+  .lead { font-size:clamp(18px, 2vw, 21px); color:var(--mist); max-width:640px; margin:30px 0 44px; }
+
+  header.top { position:sticky; top:0; z-index:10; background:rgba(13,14,12,.88); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  header.top .wrap { display:flex; align-items:center; justify-content:space-between; height:72px; }
+  .brand { font-family:var(--serif); font-size:26px; letter-spacing:.04em; text-decoration:none; color:var(--ivory); }
+  .brand span { color:var(--brass); font-style:italic; }
+  nav a { font-size:13px; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; color:var(--mist); margin-left:34px; }
+  nav a:hover { color:var(--brass); }
+
+  .hero { padding:150px 0 130px; position:relative; background:radial-gradient(900px 500px at 85% 0%, rgba(196,164,107,.09), transparent 60%); }
+  .btn { display:inline-block; font-family:var(--sans); font-size:13px; letter-spacing:.2em; text-transform:uppercase; text-decoration:none; padding:17px 30px; border:1px solid var(--brass); color:var(--night); background:var(--brass); }
+  .btn.ghost { background:transparent; color:var(--brass); margin-left:14px; }
+  .btn.ghost:hover, .btn:hover { opacity:.88; }
+  .hero-note { margin-top:64px; font-size:13px; letter-spacing:.08em; color:var(--mist); }
+
+  section.block { padding:130px 0; border-top:1px solid var(--line); }
+  .split { display:grid; grid-template-columns: 1fr 1.2fr; gap:90px; align-items:start; }
+  .split p { color:var(--mist); margin:0 0 20px; }
+
+  .intro { max-width:720px; }
+
+  .packages { display:grid; grid-template-columns:repeat(2, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:72px; }
+  .pkg { background:var(--ink); padding:52px 40px 46px; display:flex; flex-direction:column; }
+  .pkg.feature { background:#1d1f1a; }
+  .packages > .pkg:first-child { order:9; }
+  .pkg .tag { font-size:11px; letter-spacing:.26em; text-transform:uppercase; color:var(--brass); }
+  .pkg h3 { margin:18px 0 10px; }
+  .pkg .who { font-family:var(--serif); font-style:italic; font-size:20px; color:var(--mist); margin:0 0 28px; line-height:1.4; }
+  .price { font-family:var(--serif); font-size:46px; font-weight:300; color:var(--ivory); margin:0; line-height:1; }
+  .price .was { display:block; font-family:var(--sans); font-size:13px; letter-spacing:.06em; color:var(--mist); text-decoration:line-through; margin-bottom:8px; }
+  .price small { display:block; font-family:var(--sans); font-size:13px; color:var(--mist); margin-top:12px; line-height:1.5; letter-spacing:.02em; }
+  .pkg ul { list-style:none; padding:0; margin:30px 0 36px; color:var(--mist); font-size:15px; flex:1; }
+  .pkg li { padding:12px 0; border-top:1px solid var(--line); }
+  .pkg li b { color:var(--ivory); font-weight:400; }
+  .pkg .btn { text-align:center; }
+  .fineprint { margin-top:34px; font-size:13px; color:var(--mist); letter-spacing:.02em; }
+
+  .steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:44px; margin-top:72px; }
+  .step { border-top:1px solid var(--brass-dim); padding-top:26px; }
+  .step .n { font-family:var(--serif); font-size:20px; color:var(--brass); font-style:italic; }
+  .step h3 { font-size:28px; margin:14px 0 10px; }
+  .step p { color:var(--mist); font-size:15px; margin:0; }
+
+  .closing { text-align:center; padding:150px 0; border-top:1px solid var(--line); }
+  .closing p.big { font-family:var(--serif); font-size:clamp(30px, 4vw, 48px); font-weight:300; font-style:italic; color:var(--ivory); max-width:880px; margin:0 auto; line-height:1.3; }
+
+  form.inquiry { display:grid; grid-template-columns:1fr 1fr; gap:26px 30px; margin-top:64px; }
+  form.inquiry label { display:flex; flex-direction:column; gap:10px; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--mist); }
+  form.inquiry label.full { grid-column:1 / -1; }
+  form.inquiry input, form.inquiry select, form.inquiry textarea { font:inherit; font-size:17px; letter-spacing:0; text-transform:none; padding:14px 0; border:0; border-bottom:1px solid var(--line); background:transparent; color:var(--ivory); outline:none; }
+  form.inquiry select option { background:var(--ink); color:var(--ivory); }
+  form.inquiry input:focus, form.inquiry select:focus, form.inquiry textarea:focus { border-bottom-color:var(--brass); }
+  form.inquiry textarea { min-height:110px; resize:vertical; }
+  form.inquiry .submit { grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-top:12px; }
+  form.inquiry button { font-family:var(--sans); font-size:13px; letter-spacing:.2em; text-transform:uppercase; padding:17px 34px; border:1px solid var(--brass); background:var(--brass); color:var(--night); cursor:pointer; }
+  .notice { font-size:13px; color:var(--mist); max-width:420px; }
+
+  footer { border-top:1px solid var(--line); padding:54px 0; font-size:13px; color:var(--mist); letter-spacing:.04em; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+
+  @media (max-width:900px) {
+    .split { grid-template-columns:1fr; gap:40px; }
+    .steps { grid-template-columns:1fr 1fr; gap:36px; }
+    nav a:not(.keep) { display:none; }
+    .hero { padding:110px 0 96px; }
+    section.block { padding:96px 0; }
+    form.inquiry { grid-template-columns:1fr; }
+    .btn.ghost { margin:14px 0 0 0; display:inline-block; }
+    .packages { grid-template-columns:1fr; }
+  }
+  @media (max-width:560px) {
+    .steps { grid-template-columns:1fr; }
+    .pkg { padding:44px 28px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">As <span>Told</span></a>
+    <nav>
+      <a href="#packages">Films</a>
+      <a href="#process">Process</a>
+      <a href="#enquire" class="keep">Enquire</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="label">Family stories, as told by the people you love</p>
+      <h1>Someone in your family has a story <em>only they can tell.</em></h1>
+      <p class="lead">Your grandmother's first winter in Canada. Your father's stories about the fishing boat. The uncle who swears it happened exactly that way. We sit down with them, ask the questions you always meant to ask, and turn their words into a film your family will keep and watch again for decades.</p>
+      <a class="btn" href="#packages">Explore the films</a>
+      <a class="btn ghost" href="#enquire">Enquire</a>
+      <p class="hero-note">Filming across the GTA and beyond. Travel is quoted for distance.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap split">
+      <div>
+        <p class="label">Why now</p>
+        <h2>The stories are <em>still there.</em></h2>
+      </div>
+      <div>
+        <p>Most of us mean to record them. Then the holidays pass, the one who knew everything gets older, and we're left with half-remembered anecdotes and a quiet regret.</p>
+        <p>We make sure the next time happens. We come to the kitchen table or the living room where the stories were always told, ask the questions with patience, and let the room do the rest. You leave with a film, the original files, and a private family page where everyone can return to those voices.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="packages">
+    <div class="wrap">
+      <p class="label">The films</p>
+      <h2 class="intro">Four ways to keep a <em>story.</em></h2>
+      <p class="lead" style="margin-bottom:0">Every film includes a private family page, the original files, and music we've cleared for it. Prices are before HST.</p>
+
+      <div class="packages">
+
+        <article class="pkg">
+          <span class="tag">Voiceover memorial</span>
+          <h3>The Tribute Film</h3>
+          <p class="who">For someone you love at the end of their life, or in the years after. A voice that tells their story, held together with the images you already have.</p>
+          <p class="price">$900<small>2 to 5 minutes, voiceover and edit, no filming</small></p>
+          <ul>
+            <li><b>Your photos and phone clips</b>, up to 25 photos and 10 videos</li>
+            <li><b>Your memories</b>, shaped into a warm, personal voiceover</li>
+            <li><b>A professional voice</b> to narrate the film</li>
+            <li><b>One licensed music track</b>, chosen to suit the story</li>
+            <li><b>A private family page</b>, hosted for the first year</li>
+          </ul>
+          <a class="btn" href="#enquire">Ask about The Tribute Film</a>
+        </article>
+
+        <article class="pkg feature">
+          <span class="tag">One day</span>
+          <h3>The Interview</h3>
+          <p class="who">Sit down with the people you love and let them talk. We ask the questions, and they answer in a way no one else could.</p>
+          <p class="price"><span class="was">Full price $6,000</span>$5,000<small>Pilot pricing ends January 31, 2027. Up to four people on camera.</small></p>
+          <ul>
+            <li><b>One shoot day</b>, up to seven hours on site, including setup</li>
+            <li><b>Up to four people</b> on camera, in one location</li>
+            <li><b>One film</b> of 8 to 10 minutes</li>
+            <li><b>One 60-second clip</b> for sharing</li>
+            <li><b>Full conversations</b>, delivered as files</li>
+          </ul>
+          <a class="btn" href="#enquire">Ask about The Interview</a>
+        </article>
+
+        <article class="pkg">
+          <span class="tag">Mini documentary</span>
+          <h3>The Story</h3>
+          <p class="who">The family moment everyone remembers a little differently, told from every side in one film you'll keep for years.</p>
+          <p class="price"><span class="was">Full price $12,000</span>$10,500<small>Pilot pricing ends January 31, 2027. Two days, up to five guests.</small></p>
+          <ul>
+            <li><b>Two shoot days</b>, with B-roll at home and key locations</li>
+            <li><b>Up to five guests</b> on camera, with extra guests available</li>
+            <li><b>One mini documentary</b> of 12 to 15 minutes</li>
+            <li><b>Family photos and archival material</b>, woven through the film</li>
+            <li><b>A trailer and full conversations</b>, delivered as files</li>
+          </ul>
+          <a class="btn" href="#enquire">Ask about The Story</a>
+        </article>
+
+        <article class="pkg">
+          <span class="tag">Custom</span>
+          <h3>The Adventure</h3>
+          <p class="who">Have a once-in-a-lifetime trip planned with someone you love? We capture the real moments of you and them as a day in the life, a mini travel documentary you can follow along with for years.</p>
+          <p class="price">Quoted<small>Based on days, travel and crew</small></p>
+          <ul>
+            <li><b>Filmed time together</b>, from a single day to a full trip</li>
+            <li><b>The middle is the story</b>, captured in real time, with conversations on the road</li>
+            <li><b>A film shaped to the trip</b>, scaled to its length</li>
+            <li><b>Travel and crew quoted up front</b>, with no surprises</li>
+          </ul>
+          <a class="btn" href="#enquire">Request a quote</a>
+        </article>
+
+      </div>
+
+      <p class="fineprint">Add an extra guest to The Interview from $500, or to The Story from $750. Travel outside the GTA is quoted at cost. Prices exclude HST.</p>
+      <p class="fineprint">Giving a film as a gift? Gift certificates are valid for 12 months from purchase, and the family chooses the shoot date.</p>
+    </div>
+  </section>
+
+  <section class="block" id="process">
+    <div class="wrap">
+      <p class="label">The process</p>
+      <h2>From first call to <em>finished film.</em></h2>
+      <div class="steps">
+        <div class="step">
+          <div class="n">i.</div>
+          <h3>Talk first</h3>
+          <p>A short call to understand who you want to hear from and what you want to keep.</p>
+        </div>
+        <div class="step">
+          <div class="n">ii.</div>
+          <h3>Plan together</h3>
+          <p>We send a question guide and gather photos and documents before the day.</p>
+        </div>
+        <div class="step">
+          <div class="n">iii.</div>
+          <h3>Film at home</h3>
+          <p>An unhurried shoot in the places your story happened, or a voice recorded from your memories.</p>
+        </div>
+        <div class="step">
+          <div class="n">iv.</div>
+          <h3>Review and keep</h3>
+          <p>You review a cut, we finish it, and you receive the files and your family page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <p class="big">Every film is as told by someone you love.</p>
+    </div>
+  </section>
+
+  <section class="block" id="enquire">
+    <div class="wrap">
+      <p class="label">Enquire</p>
+      <h2>Tell us whose <em>story</em> it is.</h2>
+      <p class="lead" style="margin-bottom:0">Share a few details and we'll reply within two business days to talk through the right film.</p>
+
+      <form class="inquiry" id="inquiry">
+        <label>Your name
+          <input name="name" type="text" autocomplete="name" required>
+        </label>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label>Phone (optional)
+          <input name="phone" type="tel" autocomplete="tel">
+        </label>
+        <label>Where would filming take place?
+          <input name="location" type="text" placeholder="City or neighbourhood">
+        </label>
+        <label class="full">Which film sounds right?
+          <select name="package">
+            <option>Not sure yet</option>
+            <option>The Tribute Film</option>
+            <option>The Interview</option>
+            <option>The Story</option>
+            <option>The Adventure</option>
+          </select>
+        </label>
+        <label class="full">Tell us about the story
+          <textarea name="story" placeholder="Who would you like to hear from, and what would you like to keep?"></textarea>
+        </label>
+        <div class="submit">
+          <button type="submit">Send enquiry</button>
+          <span class="notice" id="notice">This form is a preview and isn't connected yet. Email hello@astold.example to reach us directly.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>As Told · Toronto, Ontario</span>
+    <span>hello@astold.example</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('inquiry').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('notice').textContent = 'Thank you. This form isn\'t connected yet, so please also email hello@astold.example.';
+  });
+</script>
+
+</body>
+</html>
